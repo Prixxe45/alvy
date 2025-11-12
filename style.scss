@@ -35,8 +35,9 @@ main {
   width: 100%;
   @include flex-column(0rem);
   align-items: center;
+ 
 
-  section {
+  section.view1 {
     width: 100%;
     @include flex-column(1rem);
     padding: 1rem;
@@ -84,14 +85,137 @@ main {
     }
   }
 
+section.view2{
+  @include flex-column(2rem);
+  width: 100%;
+  padding: 1rem;
+
+  .top,.bottom{
+      display: flex;
+      width: 100%;
+      justify-content:space-around;
+
+      .element{
+        text-align: center;
+        @include flex-column(0.6rem);
+        small{
+          font-size: 1rem;
+          opacity: 0.6;
+        }
+        h2{
+          font-size: 3.5rem;
+          font-weight: 400;
+        }
+
+      }
+    }
+}
+
+section.view3{
+  width: 100%;
+  @include flex-column(1rem);
+  padding: 1rem;
+
+  .top{
+width: 100%;
+    img{
+      width: 100%;
+      border-radius: 0.7rem;
+    }
+  }
+            .bottom {
+              background-color: #292929;
+              border-radius: 0.7rem;
+              padding: 1.5rem;
+              @include flex-column(3rem);
+      
+              .text {
+                @include flex-column(0.7rem);
+               
+      
+                h1 {
+                  font-weight: 400;
+                  font-size: 3rem;
+                  width: 60%;
+                  text-transform: uppercase;
+                }
+      
+                p {
+                  font-weight: 100;
+                  font-size: 1rem;
+                  opacity: 0.6;
+                  line-height: 1.5;
+                 
+                }
+      
+              }
+      
+            }
+            .bottom>p{
+              text-transform: uppercase;
+            }
+}
+section.view4{
+ @include flex-column(2rem);
+  padding: 1rem;
+  border-radius: 0.7rem;
+overflow-x: hidden;
+
+
+ .card {
+border-radius: 0.7rem;
+width: 100%;
+background-image:url("./Prince.jpg") ;
+aspect-ratio: 1/1;
+background-size: cover;
+
+
+@include flex-column(0rem);
+justify-content: space-between;
+padding: 1rem;
+
+.icon,.bottom{
+  background-color: rgba(51, 32, 32, 0.436);
+  backdrop-filter: blur(3px);
+  border: 1px solid white;
+  border-radius: 0.7rem;
+  padding: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  gap: 4rem;
+  h2{
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  p{
+    font-size: 0.7rem;
+  }
+}
+.top{
+  gap: 1rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.icon{
+  width: fit-content;
+  border-radius: 50%;
+  padding: 0.5rem;
+}
+  }
+}
+
 }
 
 @media (min-width:900px) {
+
   main {
 
-    section {
+    section.view1 {
       flex-direction: row;
       padding: 1rem 4rem;
+      
 
       .top,
       .bottom {
@@ -117,5 +241,40 @@ main {
         }
       }
     }
-  }
+    section.view2{
+      flex-direction: row;
+          padding: 1rem 4rem;
+    }
+         section.view3 {
+           flex-direction: row-reverse;
+         
+         .top,.bottom{
+          width: 50%;
+         }
+
+         .bottom{
+          justify-content: space-between;
+padding: 3rem;
+          .text{
+
+            .paragraphs{
+display: flex;
+gap: 2rem;
+            }
+          }
+         }
+            
+           }
+           section.view4{
+            flex-direction: row;
+          
+            padding: 1rem 4rem;
+
+            .card{
+              width:40%;
+              aspect-ratio: 1.2/1.2;
+            }
+           }
+
+         }
 }
